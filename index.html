@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Advanced Styling & JavaScript</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">🌐 WebDev Task </div>
+    <nav class="nav">
+      <a href="#quiz-section">Quiz</a>
+      <a href="#carousel-section">Carousel</a>
+      <a href="#api-section">API Data</a>
+    </nav>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#quiz-section" onclick="toggleMenu()">Quiz</a>
+    <a href="#carousel-section" onclick="toggleMenu()">Carousel</a>
+    <a href="#api-section" onclick="toggleMenu()">API Data</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tag"></p>
+    <h1>Advanced Styling<br>&amp; JavaScript</h1>
+    <p class="hero-sub">Responsive Design · Interactive Quiz · API Fetching</p>
+    <div class="hero-btns">
+      <a href="#quiz-section" class="btn-primary">Start Quiz</a>
+      <a href="#api-section" class="btn-outline">Fetch API Data</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: RESPONSIVE DEMO -->
+<section class="section" id="responsive-section">
+  <div class="section-header">
+    <span class="tag">Features</span>
+    <h2>Responsive Design with Media Queries</h2>
+    <p>This layout adapts to mobile, tablet, and desktop automatically.</p>
+  </div>
+  <div class="responsive-grid">
+    <div class="r-card">
+      <div class="r-icon">📱</div>
+      <h3>Mobile</h3>
+      <p>Single column layout, stacked navigation, touch-friendly buttons.</p>
+    </div>
+    <div class="r-card">
+      <div class="r-icon">💻</div>
+      <h3>Tablet</h3>
+      <p>Two-column grid, collapsible menu, medium font sizes.</p>
+    </div>
+    <div class="r-card">
+      <div class="r-icon">🖥️</div>
+      <h3>Desktop</h3>
+      <p>Full multi-column layout, horizontal nav, large hero section.</p>
+    </div>
+  </div>
+  <div class="resize-hint">↔️ Resize your browser window to see responsive behavior in action!</div>
+</section>
+
+<!-- SECTION 2: QUIZ -->
+<section class="section alt-bg" id="quiz-section">
+  <div class="section-header">
+    <span class="tag">step 1</span>
+    <h2>Interactive Quiz</h2>
+    <p>10 questions on HTML, CSS &amp; JavaScript.</p>
+  </div>
+  <div class="quiz-box">
+    <div class="quiz-top">
+      <span id="q-counter">Question 1 of 10</span>
+      <span class="score-badge" id="score-badge">Score: 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="question-text" id="question-text">Loading...</div>
+    <div class="answer-grid" id="answers"></div>
+    <button class="next-btn" id="next-btn">Next Question →</button>
+    <div id="result-screen"></div>
+  </div>
+</section>
+
+<!-- SECTION 3: IMAGE CAROUSEL -->
+<section class="section" id="carousel-section">
+  <div class="section-header">
+    <span class="tag">Step 2</span>
+    <h2>Image Carousel</h2>
+    <p>Auto-rotating carousel with manual controls.</p>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel">
+      <div class="carousel-track" id="carousel-track">
+        <div class="slide" style="background:#1a3a5c">
+          <div class="slide-content">
+            <div class="slide-icon">🌐</div>
+            <h3>HTML Structure</h3>
+            <p>The skeleton of every webpage — headings, paragraphs, links, images, forms.</p>
+          </div>
+        </div>
+        <div class="slide" style="background:#0f3d2e">
+          <div class="slide-content">
+            <div class="slide-icon">🎨</div>
+            <h3>CSS Styling</h3>
+            <p>Colors, fonts, layouts, animations — making web pages beautiful.</p>
+          </div>
+        </div>
+        <div class="slide" style="background:#3a1a5c">
+          <div class="slide-content">
+            <div class="slide-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Interactivity, DOM manipulation, API calls — bringing pages to life.</p>
+          </div>
+        </div>
+        <div class="slide" style="background:#3a2a0a">
+          <div class="slide-content">
+            <div class="slide-icon">📱</div>
+            <h3>Responsive Design</h3>
+            <p>Media queries, flexbox, grid — making sites work on any device.</p>
+          </div>
+        </div>
+        <div class="slide" style="background:#0a2a3a">
+          <div class="slide-content">
+            <div class="slide-icon">🔗</div>
+            <h3>APIs & Fetch</h3>
+            <p>Connecting to external data sources to display dynamic real-world content.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn left" onclick="moveCarousel(-1)">&#8592;</button>
+    <button class="carousel-btn right" onclick="moveCarousel(1)">&#8594;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- SECTION 4: API FETCH -->
+<section class="section alt-bg" id="api-section">
+  <div class="section-header">
+    <span class="tag">Step 3</span>
+    <h2>Fetch Data from APIs</h2>
+    <p>Live data fetched from public APIs using JavaScript.</p>
+  </div>
+
+  <div class="api-grid">
+
+    <!-- Joke API -->
+    <div class="api-card">
+      <div class="api-card-header">
+        <span class="api-icon">😄</span>
+        <div>
+          <h3>Joke API</h3>
+          <span class="api-url">official-joke-api.appspot.com</span>
+        </div>
+      </div>
+      <div id="joke-setup" class="api-output">Click the button to fetch a joke.</div>
+      <div id="joke-punchline" class="api-punchline"></div>
+      <div id="joke-timer" class="joke-timer" style="display:none"></div>
+      <textarea id="joke-answer" class="joke-input" placeholder="Guess the punchline..."></textarea>
+      <div class="api-actions">
+        <button class="reveal-btn" id="reveal-btn" onclick="revealPunchline()" style="display:none">💡 Reveal</button>
+        <button class="submit-joke-btn" id="submit-btn" onclick="submitAnswer()" style="display:none">✅ Submit</button>
+      </div>
+      <div id="answer-feedback" class="feedback-box"></div>
+      <button class="fetch-btn" id="joke-btn" onclick="getJoke()">🔄 Get Joke</button>
+    </div>
+
+    <!-- Weather API -->
+    <div class="api-card">
+      <div class="api-card-header">
+        <span class="api-icon">🌤️</span>
+        <div>
+          <h3>Weather API</h3>
+          <span class="api-url">wttr.in (live weather)</span>
+        </div>
+      </div>
+      <div class="weather-search">
+        <input type="text" id="city-input" class="city-input" placeholder="Enter city name..." />
+        <button class="fetch-btn small" onclick="getWeather()">Search</button>
+      </div>
+      <div id="weather-output" class="api-output">Enter a city above to get weather.</div>
+    </div>
+
+    <!-- Dog Image API -->
+    <div class="api-card">
+      <div class="api-card-header">
+        <span class="api-icon">🐶</span>
+        <div>
+          <h3>Dog Image API</h3>
+          <span class="api-url">dog.ceo/api</span>
+        </div>
+      </div>
+      <div id="dog-output" class="api-output dog-output">Click to fetch a random dog image!</div>
+      <button class="fetch-btn" onclick="getDog()">🐾 Fetch Dog</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Advanced Styling &amp; JavaScript</p>
+  <p style="color:#4a6090;font-size:13px;margin-top:6px">HTML · CSS · JavaScript · Responsive Design · API Fetching</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
